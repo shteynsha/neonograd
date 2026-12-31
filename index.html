@@ -763,7 +763,7 @@ const TYPES={flower:['💐 Цветочный',300,12],coffee:['☕ Кофейн
 const due=()=>{const b=U.biz;if(!b)return 0;return Math.floor(Math.min(720,(Date.now()-b.t)/6e4)*TYPES[b.k][2]*b.lv/10)};
 function business(){const b=U.biz;if(!b)return show('<h3>Открой свой бизнес</h3><p>Доход идёт, даже когда ты не в игре (до 12 часов).</p>',[...Object.entries(TYPES).map(([k,v])=>[v[0]+' · '+v[1]+' 💵',()=>{if(spend(v[1])){U.biz={k,lv:1,t:Date.now()};store()}business()}]),close]);
 const T=TYPES[b.k],up=T[1]*b.lv;show(`<h3>${T[0]} «У меня»</h3><p>Уровень ${b.lv} · ${T[2]*b.lv} 💵 за 10 минут<br>В кассе: ${due()} 💵</p>`,[['💰 Забрать выручку',()=>{const n=due();if(n){b.t=Date.now();pay(n);toast('+'+n+' 💵')}business()}],['⬆️ Расширить · '+up+' 💵',()=>{const n=due();if(spend(up)){b.lv++;b.t=Date.now();pay(n)}business()}],close])}
-function work(items,done=0){if(done===5){pay(60);toast('Смена окончена: +60 💵');return close[1]()}const want=items[Math.random()*items.length|0];show(`<h3>Покупатель ${done+1} из 5</h3><p style="font-size:22px">Дайте, пожалуйста: ${want}</p>`,[...items.map(it=>[it,()=>{if(it===want){tone(660,.1,.1);work(items,done+1)}else{tone(150,.2,.1);toast('Не то, попробуй ещё');work(items,done)}}]),close])}
+function work(items,done=0){if(done===5){pay(60);toast('Рабочий день окончен, уже вечер 🌙 +60 💵');return close[1]()}const want=items[Math.random()*items.length|0];show(`<h3>Покупатель ${done+1} из 5</h3><p style="font-size:22px">Дайте, пожалуйста: ${want}</p>`,[...items.map(it=>[it,()=>{if(it===want){tone(660,.1,.1);work(items,done+1)}else{tone(150,.2,.1);toast('Не то, попробуй ещё');work(items,done)}}]),close])}
 let bunch;const bouquet=()=>{if(!spend(30))return;if(bunch)bunch.parent&&bunch.parent.remove(bunch);bunch=new THREE.Group();me.add(bunch);bunch.position.set(.5,1.35,.3);cyl(.04,.1,.45,0x3f8a3a,0,0,0,bunch);for(let i=0;i<7;i++)ball(.11,FL[i%5],Math.cos(i)*.14,.28+(i%3)*.06,Math.sin(i)*.14,bunch);toast('Букет у тебя в руках 💐')};
 const shop=name=>()=>show(`<h3>${name}</h3>`,[['💐 Купить букет · 30 💵',bouquet],['👩‍🌾 Поработать (+60 💵)',()=>work(['🌹','🌷','🌻'])],['📈 Мой бизнес',business],close]);
 for(const[n,zw]of[['🌷 Цветы «Роза»',25],['🌻 Цветы «Мимоза»',-170]]){const[x,z]=find(5,5,zw);stall(x,z,0xe8689a);sign(n,x,3.4,z);spots.push([x,z+1.8,n,shop(n)])}
@@ -1068,6 +1068,16 @@ F.forEach((f,i)=>{let x=rx(f.z)+f.o+Math.sin(t+f.ph)*.6,y=.22;const flee=wet&&Ma
  V.position.set(x,y,f.z);V.scale.set(1,1,1);V.rotation.set(0,(f.s>0?0:Math.PI)+Math.sin(t*9+f.ph)*.18,0);V.updateMatrix();bodies.setMatrixAt(i,V.matrix);tails.setMatrixAt(i,V.matrix)});
 bodies.instanceMatrix.needsUpdate=tails.instanceMatrix.needsUpdate=true;
 crew.forEach((g,i)=>{g.scale.y=.78*(1+Math.sin(t*2.2+i)*.018)})})(0);
+})();
+</script>
+<script>
+/* === Быстрое здоровье от еды === */
+(()=>{
+let food=U.food,cash=U.cash,at=0;
+setInterval(()=>{const before=U.hp;
+if(U.food>food)U.hp=clamp(U.hp+Math.max(40,(U.food-food)*3),0,100);
+else if(U.food>30&&U.hp<100)U.hp=clamp(U.hp+3,0,100);
+food=U.food;if(U.hp!==before){drawLife();if(++at%5===0||U.hp>=100)store()}},1000);
 })();
 </script>
 <script>
