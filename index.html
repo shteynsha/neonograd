@@ -1081,6 +1081,15 @@ food=U.food;if(U.hp!==before){drawLife();if(++at%5===0||U.hp>=100)store()}},1000
 })();
 </script>
 <script>
+/* === Персонажа выбираем только в первый раз === */
+(()=>{const cs=document.getElementById('cs');if(!cs)return;
+const seen=!!(LS('neonchar')||LS('neonspot'));
+const skip=()=>{if(cs.style.display!=='none'&&cs.querySelector('button'))cs.querySelector('button').click()};
+if(seen)skip();else if(typeof cloud!=="undefined"&&cloud)cloud.getItem('spot',(e,v)=>{if(v)skip()});
+cs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')lsSet('neonchar','1')});
+addEventListener('pointerdown',()=>{try{audio()}catch(e){}})})();
+</script>
+<script>
 /* === Исправления: трава в домах, кнопки под окнами, мелодии у рояля === */
 (()=>{
 /* убрать траву и цветы внутри домов */
