@@ -79,7 +79,7 @@ function flowers(x,z,n,y){return;for(let k=0;k<n;k++){const a=Math.random()*6.28
 for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const x=i*STEP,z=j*STEP;}
 const k0=scene.children.length;cyl(.1,.1,.1,0,0,0,0);box(6,3.4,3,0x7a2438,0,1.7,-8.2);box(6.4,.4,3.4,0xd8a93a,0,3.5,-8.2);box(1.4,2.2,.1,0x1a0c14,0,1.1,-6.68);label("★ КАЗИНО ★","#a8243c",5,1.2,.2,0,4.3,-6.8);for(let q=-2.7;q<=2.8;q+=.9)ball(.14,0xffe27a,q,3.3,-6.6,scene,0xffb020);const kg=new THREE.Group();scene.children.slice(k0).forEach(o=>kg.add(o));kg.rotation.y=Math.PI;kg.position.set(-22,0,52.3);scene.add(kg);posts.push([-24,60.5,1.8],[-20,60.5,1.8]);
 function label(t,bg,w,h,d,x,y,z){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,512,128);g.strokeStyle="#fff";g.lineWidth=8;g.strokeRect(8,8,496,112);g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.font="bold "+Math.min(62,900/t.length)+"px sans-serif";g.fillText(t,256,66);return add(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}),x,y,z)}
-function streetSign(x,z,t){cyl(.08,.1,4.4,0x2a2a35,x,2.2,z);label(t,"#1f3f6e",3.6,.9,.14,x,4.6,z);posts.push([x,z,.3])}
+function streetSign(x,z,t){cyl(.05,.07,3.3,0x2a2a35,x,1.65,z);label(t,"#1f3f6e",1.9,.48,.08,x,3.5,z);posts.push([x,z,.3])}
 order.forEach(([x,z],i)=>{const g=new THREE.Group();g.position.set(x,.2,z);scene.add(g);const sign=ball(.3,0xffffff,x+5.6,5.4,z+7,scene,0x555555);streetSign(x+5.6,z+7,NAMES[i]);
  lots.push({n:NAMES[i],x,z,price:100+i*10,owner:-1,lv:0,g,sign,st:i%6});build(i)});
 function build(i){const l=lots[i];while(l.g.children.length)l.g.remove(l.g.children[0]);const hotel=l.lv>3;l.fl=hotel?8:Math.min(8,2+(i*5)%7+l.lv);building(l.g,6+l.st%3*.6,l.fl,l.st,!hotel&&i%3>0);if(hotel){ball(.8,0xffd23f,0,21,0,l.g,0xaa7700)}l.sign.material=mat(l.owner<0?0xffffff:l.owner?0xff8a2a:0x3ef0e0,l.owner<0?0x555555:l.owner?0x773300:0x117766)}
@@ -191,7 +191,7 @@ const swing=(p,a)=>p.limbs.forEach((l,i)=>l.rotation.x=Math.sin(a)*(i===1||i===2
 const SH=[0xff3fb4,0x3ef0e0,0xffc83f,0x7b2ff7,0xffffff],HA=[0x2a150c,0xd9a441,0x111111,0xb5331f,0x4f7de0],PA=[0x23234a,0x3a3a3a,0x6b4a2a,0x7b1f5a];
 const mine=()=>person(SH[cfg.shirt],HA[cfg.hair],PA[cfg.pants],!!cfg.fem,!!cfg.coat);let me=mine();const bot=person(0xff8a2a,0x111111,0x333355);
 me.position.set(-44,0,52);bot.position.set(-41,0,52);
-const npc=[...Array(14)].map((_,i)=>({g:person(SH[i%5],HA[i*3%5],PA[i%4]),x:(i%5-2)*STEP,z:(R(5)-2)*STEP,t:Math.random()*4}));
+const npc=[...Array(0)].map((_,i)=>({g:person(SH[i%5],HA[i*3%5],PA[i%4]),x:(i%5-2)*STEP,z:(R(5)-2)*STEP,t:Math.random()*4}));
 const carWait=[0,0];const cars=[...Array(10)].map((_,i)=>{const g=new THREE.Group();scene.add(g);if(i<3)g.scale.set(1.15,1.4,1.7);box(1.8,.7,3.4,[0x8a5a52,0x52687a,0xa89458,0x6d6a76,0x5a7a68][i%5],0,.75,0,g);box(1.6,.65,1.7,0xbfe8ff,0,1.4,-.2,g);for(const x of[-.9,.9])for(const z of[-1.1,1.1])cyl(.4,.4,.25,0x111111,x,.4,z,g).rotation.z=Math.PI/2;[-.5,.5].forEach(x=>ball(.16,0xffffcc,x,.8,1.7,g,0xffee88));return{g,road:(i%4-1.5)*STEP,p:i*13-55,ax:i%2,dir:i%4<2?1:-1}});
 const beacon=cyl(2,2,30,0x3ef0e0,0,15,0,scene,0x3ef0e0);beacon.material=new THREE.MeshBasicMaterial({color:0x3ef0e0,transparent:true,opacity:.25});beacon.castShadow=false;beacon.visible=false;
 // звук (всё синтезируется)
@@ -331,7 +331,7 @@ function life(dt,t){swings.forEach((g,i)=>g.rotation.x=Math.sin(t/500+i*2)*.6);
  kids.forEach((k,i)=>{if(i<2){const a=Math.sin(t/500+i*2)*.6;k.position.set(swings[i].position.x,3-2*Math.cos(a)-.4,78-2*Math.sin(a))}else{const a=t/900+i*2.1;k.position.set(Math.cos(a)*3.2+1,.1+Math.abs(Math.sin(t/150+i))*.25,81+Math.sin(a)*2.4);k.rotation.y=-a;swing(k,t/70+i)}});
  const d=Math.hypot(me.position.x-PG.x,me.position.z-PG.z);if(inside<0&&d<20&&(soundT-=dt)<0){soundT=2+Math.random()*3;if(R(3))for(let i=0;i<5;i++)tone(700+R(500)+i*40,.1,.05,"triangle",i*.11);else say(["Мама, смотри!","Ура!","Догоняй!","Ещё разочек!","Я первый!"][R(5)],1.9)}
  const found=inside<0?people.find(q=>q.g.position.distanceTo(me.position)<3):null;const key=found?found.n||found.g:null;if(key!==(near&&(near.n||near.g))){near=found||null;ui()}
- if(inside<0&&Math.abs(me.position.x-HOME.x)<1.5&&me.position.z-HOME.z>0&&me.position.z-HOME.z<4.6)enterHome()}
+ window.homeDoor=inside<0&&Math.abs(me.position.x-HOME.x)<1.5&&me.position.z-HOME.z>0&&me.position.z-HOME.z<4.6?enterHome:null}
 const flats=new THREE.Group();flats.position.set(200,0,0);flats.visible=false;scene.add(flats);
 for(let k=0;k<9;k++)box(1.8,.22*(k+1),.55,0xb09070,-5.8,.11*(k+1),2-k*.6,flats);
 box(.2,3.4,2.6,0x6a6f7a,6.85,1.7,-.4,flats);const doors=[-1,1].map(q=>box(.12,2.8,1,0xc8ccd6,6.7,1.4,-.4+q*.5,flats));
@@ -559,7 +559,7 @@ home=function(){homeEl.style.display="none";$("win").style.display="none";if(!ke
 function draw(){const sw=(k,arr,title)=>`<p>${title}</p><div>`+arr.map((c,n)=>`<i class="sw${(cfg[k]|0)===n?" on":""}" data-k="${k}" data-n="${n}" style="background:#${c.toString(16).padStart(6,"0")}"></i>`).join("")+"</div>";
  cs.innerHTML=`<h2>Твой персонаж</h2><section><div><i class="tg${cfg.fem?" on":""}" data-k="fem" data-n="1">👩 Девушка</i><i class="tg${cfg.fem?"":" on"}" data-k="fem" data-n="0">👨 Парень</i></div>${sw("hair",HA,"Волосы")}${sw("shirt",SH,"Одежда")}${sw("pants",PA,"Брюки")}<button>Готово ✓</button></section>`;
  cs.querySelectorAll("i").forEach(e=>e.onclick=()=>{audio();const k=e.dataset.k,n=+e.dataset.n;cfg[k]=k==="fem"?!!n:n;if(k==="shirt"&&!U.shirts.includes(n))U.shirts.push(n);if(k==="pants"&&!U.pants.includes(n))U.pants.push(n);dress();draw();face()});
- cs.querySelector("button").onclick=()=>{audio();cs.style.display="none";[zoom,pitch]=keepView;keepView=null;tone(660,.3,.15)}}
+ cs.querySelector("button").onclick=()=>{lsSet("neonmade","1");audio();cs.style.display="none";[zoom,pitch]=keepView;keepView=null;tone(660,.3,.15)}}
 cs.style.display="none";
 // трава и жизнь города, пока вас нет
 const locks=new Map();
@@ -603,7 +603,7 @@ let sprint=false;function loop(t){requestAnimationFrame(loop);if(paused){last=t;
   for(const g of[...npc.map(n=>n.g),...moms,...(bot.visible?[bot]:[])])push(g.position.x,g.position.z,.6);
   for(const c of cars){const g=c.g.position,half=c.g.scale.z*1.7,along=c.ax?p.x-g.x:p.z-g.z,lat=c.ax?p.z-g.z:p.x-g.x,W=1.25*c.g.scale.x;if(Math.abs(along)<half+.25&&Math.abs(lat)<W){const v=(lat<0?-1:1)*W;c.ax?p.z=g.z+v:p.x=g.x+v}}}
  inHouse();const gy=inside<0?(window.groundAt?groundAt(p):floorAt(p.x,p.z)):stairY(p);if(air){vy-=22*dt;p.y+=vy*dt;if(p.y<=gy){p.y=gy;vy=0;air=false;tone(60,.15,.25,"triangle")}}else p.y=gy;
- if(inside>=0){if(p.z>5)leave()}else{const i=lots.findIndex(l=>Math.abs(p.x-l.x)<1.5&&p.z-l.z>0&&p.z-l.z<4.6);if(i>=0&&!air)enter(i)}
+ if(inside>=0){if(p.z>5)leave()}else{const i=lots.findIndex(l=>Math.abs(p.x-l.x)<1.5&&p.z-l.z>0&&p.z-l.z<4.6);window.door=i>=0&&!air?()=>enter(i):null}
  if(G.target!==null){const l=lots[G.target],goal=want.set(l.x,0,l.z+7);beacon.visible=true;beacon.position.set(goal.x,15,goal.z);
   if(isBot(G.turn)){const d=goal.clone().sub(bot.position),n=d.length();if(n>1){bot.position.addScaledVector(d,Math.min(1,26*dt/n));bot.rotation.y=Math.atan2(d.x,d.z);swing(bot,t/70)}else{swing(bot,0);arrive()}}else if(G.turn===my&&!sent&&Math.hypot(p.x-goal.x,p.z-goal.z)<2.5){sent=true;send("arrive")}}else{beacon.visible=false;sent=false}
  life(dt,t);breeze(t);
@@ -637,7 +637,7 @@ const flag=cyl(.6,.6,14,0xffd66b,0,7,0,scene,0xaa7700);
 function quests(){const q=QS[U.q%4];show(`<h3>Задания</h3><p>${q[0]}</p><p>Награда: 100 💵</p><small>Ищи жёлтый столб.</small>`,[close])}
 setInterval(()=>{const q=QS[U.q%4];flag.position.set(q[1],7,q[2]);flag.visible=false;if(homeEl.style.display==="none"&&inside<0&&Math.hypot(me.position.x-q[1],me.position.z-q[2])<0){U.q++;U.cash+=100;coin();store();show("<h3>Задание выполнено! +100 💵</h3>",[close])}},300);
 addEventListener("pagehide",()=>{store();keep()});document.addEventListener("visibilitychange",()=>{store();keep()});setInterval(store,3000);
-start();for(const i in U.own||{})lots[i].sign.material=mat(0x3ef0e0,0x117766);ui();home();requestAnimationFrame(loop);
+start();for(const i in U.own||{})lots[i].sign.material=mat(0x3ef0e0,0x117766);ui();if(LS("neonmade")||LS("neonspot")){homeEl.style.display="none";addEventListener("pointerdown",()=>audio(),{once:true,capture:true})}else home();requestAnimationFrame(loop);
 // === жизнь: здоровье, сытость, прилавки, предметы, сохранение ===
 U.hp??=100;U.food??=100;
 const hud=document.createElement("div");hud.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(170px + env(safe-area-inset-bottom,0px));width:190px;z-index:3;font-size:12px;text-shadow:0 1px 2px #000;pointer-events:none";document.body.append(hud);
@@ -703,7 +703,7 @@ for(const[w,tip,e]of wings){w.rotation.z=e*(.12+Math.sin(ph)*.75*flap);tip.rotat
 
 
 // прохожие
-const walkers=[...Array(10)].map((_,i)=>{const g=new THREE.Group();scene.add(g);cyl(.3,.4,1.2,[0xc8473a,0x3a7ac8,0x4a9a5a,0xd86aa0][i%4],0,.8,0,g);ball(.32,0xf0c8a8,0,1.7,0,g);return[g,-30+i*7,i%2?12:-12,i]});
+const walkers=[...Array(0)].map((_,i)=>{const g=new THREE.Group();scene.add(g);cyl(.3,.4,1.2,[0xc8473a,0x3a7ac8,0x4a9a5a,0xd86aa0][i%4],0,.8,0,g);ball(.32,0xf0c8a8,0,1.7,0,g);return[g,-30+i*7,i%2?12:-12,i]});
 (function walk(t){requestAnimationFrame(walk);for(const[g,x,z,i]of walkers)g.position.set(x+Math.sin(t/4000+i)*12,Math.abs(Math.sin(t/150+i))*.08,z)})(0);
 </script>
 <script>
@@ -763,7 +763,7 @@ const TYPES={flower:['💐 Цветочный',300,12],coffee:['☕ Кофейн
 const due=()=>{const b=U.biz;if(!b)return 0;return Math.floor(Math.min(720,(Date.now()-b.t)/6e4)*TYPES[b.k][2]*b.lv/10)};
 function business(){const b=U.biz;if(!b)return show('<h3>Открой свой бизнес</h3><p>Доход идёт, даже когда ты не в игре (до 12 часов).</p>',[...Object.entries(TYPES).map(([k,v])=>[v[0]+' · '+v[1]+' 💵',()=>{if(spend(v[1])){U.biz={k,lv:1,t:Date.now()};store()}business()}]),close]);
 const T=TYPES[b.k],up=T[1]*b.lv;show(`<h3>${T[0]} «У меня»</h3><p>Уровень ${b.lv} · ${T[2]*b.lv} 💵 за 10 минут<br>В кассе: ${due()} 💵</p>`,[['💰 Забрать выручку',()=>{const n=due();if(n){b.t=Date.now();pay(n);toast('+'+n+' 💵')}business()}],['⬆️ Расширить · '+up+' 💵',()=>{const n=due();if(spend(up)){b.lv++;b.t=Date.now();pay(n)}business()}],close])}
-function work(items,done=0){if(done===5){pay(60);toast('Рабочий день окончен, уже вечер 🌙 +60 💵');return close[1]()}const want=items[Math.random()*items.length|0];show(`<h3>Покупатель ${done+1} из 5</h3><p style="font-size:22px">Дайте, пожалуйста: ${want}</p>`,[...items.map(it=>[it,()=>{if(it===want){tone(660,.1,.1);work(items,done+1)}else{tone(150,.2,.1);toast('Не то, попробуй ещё');work(items,done)}}]),close])}
+function work(items,done=0){if(done===5){pay(60);(window.endDay&&endDay(),toast('Рабочий день окончен, уже вечер 🌙 +60 💵'));return close[1]()}const want=items[Math.random()*items.length|0];show(`<h3>Покупатель ${done+1} из 5</h3><p style="font-size:22px">Дайте, пожалуйста: ${want}</p>`,[...items.map(it=>[it,()=>{if(it===want){tone(660,.1,.1);work(items,done+1)}else{tone(150,.2,.1);toast('Не то, попробуй ещё');work(items,done)}}]),close])}
 let bunch;const bouquet=()=>{if(!spend(30))return;if(bunch)bunch.parent&&bunch.parent.remove(bunch);bunch=new THREE.Group();me.add(bunch);bunch.position.set(.5,1.35,.3);cyl(.04,.1,.45,0x3f8a3a,0,0,0,bunch);for(let i=0;i<7;i++)ball(.11,FL[i%5],Math.cos(i)*.14,.28+(i%3)*.06,Math.sin(i)*.14,bunch);toast('Букет у тебя в руках 💐')};
 const shop=name=>()=>show(`<h3>${name}</h3>`,[['💐 Купить букет · 30 💵',bouquet],['👩‍🌾 Поработать (+60 💵)',()=>work(['🌹','🌷','🌻'])],['📈 Мой бизнес',business],close]);
 for(const[n,zw]of[['🌷 Цветы «Роза»',25],['🌻 Цветы «Мимоза»',-170]]){const[x,z]=find(5,5,zw);stall(x,z,0xe8689a);sign(n,x,3.4,z);spots.push([x,z+1.8,n,shop(n)])}
@@ -917,10 +917,16 @@ float.position.y=.5+Math.sin((t||0)/(mode===2?60:400))*(mode===2?.2:.05)})();
 })();
 </script>
 <script>
+/* игровые часы: настоящее время; после смены сразу 19:00 до конца дня */
+window.gameNow=()=>{const n=new Date();if(U.eve===n.toDateString()&&n.getHours()>=8&&n.getHours()<19){const e=new Date(n);e.setHours(19,0,0,0);return new Date(e.getTime()+Math.max(0,Date.now()-U.eveAt))}return n};
+window.isNight=()=>{const h=gameNow().getHours();return h<8||h>=17};
+window.endDay=()=>{const n=new Date();if(n.getHours()<19){U.eve=n.toDateString();U.eveAt=Date.now();store()}};
 /* === Новогодняя ночь === */
 (()=>{
 const sky=new THREE.Color(0x0b1233),hz_=new THREE.Color(0x1a2450),draw=ren.render.bind(ren);
-ren.render=(s,c)=>{if(s===scene&&inside<0){scene.background=sky;scene.fog.color.copy(hz_);hemi.intensity=.8;hemi.color.setHex(0x9fb4ff);hemi.groundColor.setHex(0x3a2f55);sun.intensity=.35;sun.color.setHex(0xbccbff)}draw(s,c)};
+const daySky=new THREE.Color(0x8fd0e8),dayFog=new THREE.Color(0xbfdcee);let was;
+ren.render=(s,c)=>{if(s===scene&&inside<0){const n=isNight();if(n!==was){was=n;STYLE.forEach(m=>m.emissiveIntensity=n?1:.2)}
+scene.background=n?sky:daySky;scene.fog.color.copy(n?hz_:dayFog);hemi.intensity=n?.8:.85;hemi.color.setHex(n?0x9fb4ff:0xe4f6ff);hemi.groundColor.setHex(n?0x3a2f55:0x5f8a50);sun.intensity=n?.35:1;sun.color.setHex(n?0xbccbff:0xfff0c4)}draw(s,c)};
 const points=(n,size,color,op)=>{const g=new THREE.BufferGeometry(),a=new Float32Array(n*3);g.setAttribute('position',new THREE.BufferAttribute(a,3));const o=new THREE.Points(g,new THREE.PointsMaterial({color,size,transparent:true,opacity:op,fog:false,depthWrite:false}));o.frustumCulled=false;scene.add(o);return[o,a]};
 const[stars,st]=points(600,1.6,0xffffff,.9);for(let i=0;i<600;i++){const a=Math.random()*6.283,h=.12+Math.random()*1.3;st.set([Math.cos(a)*Math.cos(h)*170,Math.sin(h)*170,Math.sin(a)*Math.cos(h)*170],i*3)}
 const moon=new THREE.Mesh(new THREE.SphereGeometry(6,20,14),new THREE.MeshBasicMaterial({color:0xfff3c8,fog:false}));scene.add(moon);
@@ -931,42 +937,53 @@ const tree=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);scene.add(g
 [[2.6,2.6,2],[2.1,2.3,3.4],[1.6,2,4.7],[1.05,1.8,5.9]].forEach(([r,h,cy])=>{add(new THREE.ConeGeometry(r,h,14),mat(0x1f7a45,0x0a2a18),0,cy,0,g);for(let i=0;i<14;i++){const a=i/14*6.283,q=r*(1-(i%3)*.22),b=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),new THREE.MeshBasicMaterial({color:COL[i%5]}));b.position.set(Math.cos(a)*q*.95,cy-h/2+(1-q/r)*h+.05,Math.sin(a)*q*.95);g.add(b);glow.push(b)}});
 const star=new THREE.Mesh(new THREE.OctahedronGeometry(.45),new THREE.MeshBasicMaterial({color:0xffe04a}));star.position.y=7.2;g.add(star);
 [0xc8303a,0x3a6ad0,0xe0a020,0x8a3ab0].forEach((c,i)=>{const a=i*1.6+.4;box(.6,.5,.6,c,Math.cos(a)*2.4,.25,Math.sin(a)*2.4,g);box(.64,.12,.14,0xfff0c0,Math.cos(a)*2.4,.52,Math.sin(a)*2.4,g)});posts.push([x,z,2.6])};
-tree(-14,0,14);const q=window.__spots;tree(62,5,q.sz-12);
+const q=window.__spots;tree(62,5,q.sz-12);
 let k=0;setInterval(()=>{k++;glow.forEach((b,i)=>b.material.color.setHex(COL[(i+k)%5]))},800);
 /* салюты (без звука) */
 const shows=[...Array(5)].map(()=>{const[o,a]=points(110,.6,0xffffff,1);o.visible=false;return{o,a,v:[],life:0}});let next=1,last=0;
 (function live(t){requestAnimationFrame(live);const dt=Math.max(0,Math.min(.05,(t-last)/1000||0));last=t;const p=me.position,out=inside<0;
-stars.visible=moon.visible=snow.visible=out;stars.position.set(p.x,0,p.z);moon.position.set(p.x-70,75,p.z-130);snow.position.set(p.x,p.y,p.z);
+snow.visible=out;stars.visible=moon.visible=out&&isNight();stars.position.set(p.x,0,p.z);moon.position.set(p.x-70,75,p.z-130);snow.position.set(p.x,p.y,p.z);
 for(let i=0;i<1200;i++){const j=i*3;sn[j+1]-=dt*(1+(i%5)*.2);sn[j]+=Math.sin(t/900+i)*dt*.25;if(sn[j+1]<0)sn[j+1]=16}snow.geometry.attributes.position.needsUpdate=true;
-next-=dt;if(next<0&&out){next=.7+Math.random()*1.5;const f=shows.find(f=>f.life<=0);if(f){const a=Math.random()*6.283,r=30+Math.random()*25,x=p.x+Math.cos(a)*r,y=16+Math.random()*14,z=p.z+Math.sin(a)*r;f.life=2;f.o.visible=true;f.o.material.color.setHex(COL[Math.random()*5|0]);
+next-=dt;if(next<0&&out&&isNight()){next=.7+Math.random()*1.5;const f=shows.find(f=>f.life<=0);if(f){const a=Math.random()*6.283,r=30+Math.random()*25,x=p.x+Math.cos(a)*r,y=16+Math.random()*14,z=p.z+Math.sin(a)*r;f.life=2;f.o.visible=true;f.o.material.color.setHex(COL[Math.random()*5|0]);
 for(let i=0;i<110;i++){f.a.set([x,y,z],i*3);const u=Math.random()*2-1,w=Math.random()*6.283,s=Math.sqrt(1-u*u),m=6+Math.random()*3;f.v[i]=[s*Math.cos(w)*m,u*m,s*Math.sin(w)*m]}}}
 for(const f of shows){if(f.life<=0)continue;f.life-=dt;f.o.material.opacity=Math.max(0,f.life/2);if(f.life<=0)f.o.visible=false;for(let i=0;i<110;i++){const v=f.v[i];v[0]*=.97;v[1]=v[1]*.97-2.5*dt;v[2]*=.97;for(let c=0;c<3;c++)f.a[i*3+c]+=v[c]*dt}f.o.geometry.attributes.position.needsUpdate=true}})(0);
 setTimeout(()=>toast('🎄 С Новым годом! ✨'),2500);
 })();
 </script>
 <script>
-/* === Праздничный стол === */
+/* === Праздничный стол и ёлка у тебя дома === */
 (()=>{
-const X=-14,Z=20,white=0xfbf7ee;
-box(5,.12,1.8,0xc8303a,X,1,Z);box(5.1,.04,.5,white,X,1.08,Z);for(const a of[-2.3,2.3])for(const b of[-.7,.7])cyl(.08,.08,.95,0x6a4a30,X+a,.48,Z+b);
-[[-2,[0xf0e2b0,0xff8a2a,0x5aa83a,0xf6c0c0]],[-.8,[0x8a1f50,0xc8306a,0xffffff]],[.8,[0x5aa83a,0x9ad446,0xe8382a]],[2,[0xffa040,0xffd23a]]].forEach(([a,col],i)=>{cyl(.42,.28,.2,white,X+a,1.2,Z+(i%2?.3:-.3));for(let k=0;k<22;k++)ball(.09,col[k%col.length],X+a+Math.cos(k*2.4)*.3*Math.sqrt(k/22),1.34+(22-k)*.006,Z+(i%2?.3:-.3)+Math.sin(k*2.4)*.3*Math.sqrt(k/22))});
-for(const a of[-1.4,1.4]){cyl(.13,.16,.55,0x1f5a36,X+a,1.35,Z);cyl(.05,.11,.25,0x1f5a36,X+a,1.74,Z);cyl(.06,.06,.14,0xd8b040,X+a,1.92,Z)}
-for(let i=0;i<8;i++){const a=X-1.75+i*.5,b=Z+(i%2?.68:-.68);cyl(.09,.02,.16,0xffe9a0,a,1.3,b);cyl(.015,.015,.14,white,a,1.16,b)}
-posts.push([X-1.6,Z,1],[X,Z,1],[X+1.6,Z,1]);
-const warm=new THREE.PointLight(0xffc070,1.1,9);warm.position.set(X,3.2,Z);scene.add(warm);
-const glass=new THREE.Group();cyl(.09,.02,.18,0xffe08a,0,.14,0,glass);cyl(.015,.015,.16,white,0,0,0,glass);cyl(.07,.07,.02,white,0,-.08,0,glass);
-const who=()=>window.__love.who,bond=n=>{for(const c of who()){const r=U.rel[c.name]||(U.rel[c.name]={p:0});if(Math.hypot(c.g.position.x-X,c.g.position.z-Z)<6)r.p=Math.min(100,r.p+n)}store()};
-let dance=0,cool=0;const reward=n=>{if(Date.now()>cool){cool=Date.now()+20000;bond(n)}};
-const menu=say=>show(`<h3>🎄 Новогодний стол</h3><p>${say||'Оливье, селёдка под шубой, овощи, мандарины и шампанское.'}</p>`,[
-['🥗 Угоститься салатиком',()=>{U.food=clamp(U.food+20,0,100);store();drawLife();menu('Очень вкусно! 😋')}],
-['🥂 Взять бокал шампанского',()=>{me.add(glass);setTimeout(()=>me.remove(glass),20000);close[1]();toast('С Новым годом! 🥂')}],
-['📣 Позвать всех за стол',()=>{who().forEach((c,i)=>{c.x=X-2.4+i*1.2;c.z=Z-2});close[1]();toast('Ребята уже идут к столу!')}],
-['🎉 Произнести тост',()=>{reward(5);menu(['За любовь и дружбу! 💛','За то, чтобы мечты сбывались! ✨','За наш любимый Неоноград! 🌃'][Math.random()*3|0]+' Все, кто рядом, чокаются с тобой.')}],
-['💃 Танцевать',()=>{dance=Date.now()+10000;reward(6);close[1]()}],close]);
-const b=document.createElement('button');b.textContent='🥗 За стол';b.style.cssText='position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:280px;border-radius:14px;display:none';b.onclick=()=>menu();document.body.append(b);
-(function tick(t){requestAnimationFrame(tick);const p=me.position;b.style.display=inside<0&&homeEl.style.display==='none'&&Math.hypot((p.x-X)/1.6,p.z-Z)<3&&document.getElementById('win').style.display!=='block'?'block':'none';
-if(Date.now()<dance){const s=t/170;[me,...who().map(c=>c.g).filter(g=>Math.hypot(g.position.x-X,g.position.z-Z)<8)].forEach((g,i)=>{g.position.y=Math.abs(Math.sin(s+i))*.25;g.rotation.y+=Math.sin(s/2+i)*.08;swing(g,s+i)})}})(0);
-window.__table=menu;
+const X=199,Z=0,W=0xfbf7ee,COL=[0xff3b4e,0xffd23a,0x3ef0a0,0x4fb8ff,0xff8ae0],G=new THREE.Group();scene.add(G);
+const b_=(w,h,d,c,x,y,z)=>box(w,h,d,c,x,y,z,G),cy=(a,b,h,c,x,y,z)=>cyl(a,b,h,c,x,y,z,G),o_=(r,c,x,y,z)=>ball(r,c,x,y,z,G);
+b_(3.4,.1,1.4,0xc8303a,X,.95,Z);b_(3.5,.03,.4,W,X,1.02,Z);for(const a of[-1.5,1.5])for(const b of[-.55,.55])cy(.07,.07,.9,0x6a4a30,X+a,.45,Z+b);
+[[-1.2,[0xf0e2b0,0xff8a2a,0x5aa83a]],[0,[0x8a1f50,0xc8306a,W]],[1.2,[0x5aa83a,0x9ad446,0xe8382a]]].forEach(([a,c])=>{cy(.34,.22,.16,W,X+a,1.12,Z);for(let k=0;k<18;k++){const r=.25*Math.sqrt(k/18);o_(.075,c[k%3],X+a+Math.cos(k*2.4)*r,1.22+(18-k)*.006,Z+Math.sin(k*2.4)*r)}});
+for(const a of[-.6,.6]){cy(.1,.12,.45,0x1f5a36,X+a,1.22,Z);cy(.035,.08,.2,0x1f5a36,X+a,1.54,Z)}
+/* стулья */
+const seats=[];for(const s of[-1,1])for(const a of[-.9,.9]){const x=X+a,z=Z+s*1.15;b_(.6,.08,.6,0x9a6a40,x,.56,z);b_(.6,.7,.08,0x9a6a40,x,.95,z+s*.3);for(const i of[-.24,.24])for(const j of[-.24,.24])b_(.07,.55,.07,0x6a4a30,x+i,.27,z+j);seats.push({x,z,a:s>0?Math.PI:0});cy(.22,.18,.04,W,x,1.02,Z+s*.5)}
+/* ёлка в углу */
+const TX=195.6,TZ=4.4,glow=[];cy(.14,.18,.4,0x5a3d28,TX,.2,TZ);
+[[.95,1,.9],[.75,.9,1.5],[.52,.8,2.05]].forEach(([r,h,y])=>{add(new THREE.ConeGeometry(r,h,12),mat(0x1f7a45,0x0a2a18),TX,y,TZ,G);for(let i=0;i<10;i++){const a=i*.628,q=r*(1-(i%3)*.22),m=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:COL[i%5]}));m.position.set(TX+Math.cos(a)*q*.95,y-h/2+(1-q/r)*h+.03,TZ+Math.sin(a)*q*.95);G.add(m);glow.push(m)}});
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(.2),new THREE.MeshBasicMaterial({color:0xffe04a}));star.position.set(TX,2.6,TZ);G.add(star);
+let k=0;setInterval(()=>{k++;glow.forEach((m,i)=>m.material.color.setHex(COL[(i+k)%5]))},800);
+const glass=new THREE.Group();cyl(.09,.02,.18,0xffe08a,0,.14,0,glass);cyl(.015,.015,.16,W,0,0,0,glass);
+const home=()=>(inside===200||(inside>=0&&U.own&&U.own[inside]))&&floor===1;
+const guests=()=>window.__love.who,back=new Map();
+let seat=null,eat=0;
+const stand=()=>{if(!seat)return;me.position.set(seat.x,0,seat.z+(seat.z>Z?.6:-.6));seat=null;for(const l of me.limbs)l.rotation.x=0};
+const btn=(bottom)=>{const b=document.createElement('button');b.style.cssText=`position:fixed;z-index:5;left:12px;bottom:${bottom}px;border-radius:14px;display:none`;document.body.append(b);return b};
+const sitB=btn(225),moreB=btn(280);moreB.textContent='🥂 Праздник';
+sitB.onclick=()=>{if(seat){if(Date.now()<eat)return;eat=Date.now()+3000;U.food=clamp(U.food+20,0,100);store();drawLife();toast('Ммм, вкусный салатик! 🥗')}
+else{seat=seats.reduce((a,b)=>Math.hypot(a.x-me.position.x,a.z-me.position.z)<Math.hypot(b.x-me.position.x,b.z-me.position.z)?a:b);me.position.set(seat.x,0,seat.z);me.rotation.y=seat.a;toast('Чтобы встать, потяни джойстик')}};
+moreB.onclick=()=>show('<h3>🥂 Праздник дома</h3>',[['🍾 Бокал шампанского',()=>{me.add(glass);setTimeout(()=>me.remove(glass),20000);close[1]()}],['📣 Позвать ребят в гости',()=>{guests().forEach((c,i)=>{if(!back.has(c))back.set(c,[c.x,c.z]);c.x=X-2.6+i*1.3;c.z=i%2?-2.6:2.6;c.g.position.set(c.x,0,c.z)});close[1]();toast('Гости пришли! 🎉')}],['🎉 Тост за Новый год',()=>{for(const c of back.keys()){const r=U.rel[c.name]||(U.rel[c.name]={p:0});r.p=Math.min(100,r.p+2)}store();close[1]();toast('С Новым годом! За любовь и дружбу 🥂')}],['🚶 Встать из-за стола',()=>{stand();close[1]()}],close]);
+(function tick(){requestAnimationFrame(tick);const at=home(),p=me.position;G.visible=at;
+if(!at){seat=null;for(const[c,[x,z]]of back){c.x=x;c.z=z;c.g.position.set(x,0,z)}back.clear()}
+if(seat&&Math.hypot(p.x-seat.x,p.z-seat.z)>.03){seat=null;for(const l of me.limbs)l.rotation.x=0}
+if(at&&!seat){const dx=p.x-X,dz=p.z-Z;if(Math.abs(dx)<1.9&&Math.abs(dz)<.9){if(1.9-Math.abs(dx)<.9-Math.abs(dz))p.x=X+Math.sign(dx)*1.9;else p.z=Z+(dz<0?-.9:.9)}const tx=p.x-TX,tz=p.z-TZ,d=Math.hypot(tx,tz);if(d<1&&d>0){p.x=TX+tx/d;p.z=TZ+tz/d}}
+const near=at&&(seat||seats.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<1.4));sitB.style.display=near?'block':'none';moreB.style.display=at&&Math.hypot(p.x-X,p.z-Z)<3.5?'block':'none';
+const t=seat?'🥗 Кушать':'🪑 Сесть';if(sitB.textContent!==t)sitB.textContent=t})();
+const draw=ren.render.bind(ren);ren.render=(s,c)=>{if(!seat||s!==scene)return draw(s,c);const y=me.position.y;me.position.y=.6-me.limbs[0].position.y*me.scale.y;me.rotation.y=seat.a;me.limbs[0].rotation.x=me.limbs[1].rotation.x=-1.5;
+me.limbs[3].rotation.x=Date.now()<eat?-1.6-Math.sin(Date.now()/140)*.5:-.5;me.limbs[2].rotation.x=-.5;draw(s,c);me.position.y=y};
+window.__home={seats};
 })();
 </script>
 <script>
@@ -995,7 +1012,7 @@ me.updateMatrixWorld(true);hand.getWorldPosition(v);me.worldToLocal(v);items.for
 /* место запоминается каждую секунду (на телефоне и в облаке Telegram) */
 (()=>{let ok=false,n=0;const read=v=>{try{return JSON.parse(v)}catch(e){return null}};let best=read(LS('neonspot'));
 const go=()=>{if(best){me.position.set(best.x,0,best.z);yaw=best.a}ok=true};
-if(cloud){const wait=setTimeout(go,4000);cloud.getItem('spot',(e,v)=>{if(ok)return;clearTimeout(wait);const c=read(v);if(c&&(!best||c.t>best.t))best=c;go()})}else go();
+if(cloud){const wait=setTimeout(go,4000);cloud.getItem('spot',(e,v)=>{if(ok)return;clearTimeout(wait);const c=read(v);if(c&&(!best||c.t>best.t))best=c;if(c){const k=document.querySelector('#cs button');if(k&&document.getElementById('cs').style.display==="block")k.click()}go()})}else go();
 const put=up=>{if(!ok||inside>=0||riding||homeEl.style.display!=='none')return;const v=JSON.stringify({x:+me.position.x.toFixed(1),z:+me.position.z.toFixed(1),a:+yaw.toFixed(2),t:Date.now()});lsSet('neonspot',v);if(cloud&&up)try{cloud.setItem('spot',v)}catch(e){}};
 setInterval(()=>put(++n%3===0),1000);addEventListener('pagehide',()=>put(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)put(true)})})();
 </script>
@@ -1089,12 +1106,59 @@ if(seen)skip();else if(typeof cloud!=="undefined"&&cloud)cloud.getItem('spot',(e
 cs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')lsSet('neonchar','1')});
 addEventListener('pointerdown',()=>{try{audio()}catch(e){}})})();
 </script>
+
+<script>
+/* === Выбор персонажа только при первом входе === */
+(()=>{
+const skip=()=>{lsSet('neonmade','1');cs.style.display='none';homeEl.style.display='none';paused=false;if(keepView){[zoom,pitch]=keepView;keepView=null}};
+const remember=()=>{lsSet('neonmade','1');if(cloud)try{cloud.setItem('made','1')}catch(e){}};
+cs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')remember()});
+if(LS('neonmade')||LS('neonspot')){remember();skip()}
+else if(cloud)for(const k of['made','spot','save'])cloud.getItem(k,(e,v)=>{if(v){remember();skip()}});
+})();
+</script>
+<script>
+/* === Часы, мои дома на карте, дома не цепляются и не закрывают камеру === */
+(()=>{
+const clock=document.createElement('div');clock.style.cssText='position:fixed;left:12px;top:142px;z-index:4;padding:6px 12px;border-radius:12px;background:#1a1440cc;color:#fff;font-weight:700';document.body.append(clock);
+let walls=[];
+const scan=()=>{scene.updateMatrixWorld(true);walls=[];scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.visible||!STYLE.includes(o.material))return;const b=new THREE.Box3().setFromObject(o),x=(b.min.x+b.max.x)/2,z=(b.min.z+b.max.z)/2;if(b.min.y>.6||b.max.x-b.min.x>30||rooms.some(r=>Math.abs(x-r.x)<r.W/2+1&&Math.abs(z-r.z)<r.D/2+1))return;walls.push(b)});
+/* мелкие столбики у стен больше не мешают идти */
+for(let i=posts.length;i--;){const[x,z,q]=posts[i];if(q<=.35&&walls.some(b=>x>b.min.x-1.5&&x<b.max.x+1.5&&z>b.min.z-1.5&&z<b.max.z+1.5))posts.splice(i,1)}};
+const map_=()=>{for(const i in U.own||{}){const n='Мой дом: '+lots[i].n;if(!POI.some(p=>p[1]===n))POI.push(['🏡',n,lots[i].x,lots[i].z])}};
+const time=()=>{const s=(isNight()?'🌙 ':'☀️ ')+gameNow().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});if(clock.textContent!==s)clock.textContent=s;clock.style.display=homeEl.style.display==='none'&&document.getElementById('win').style.display!=='block'?'block':'none'};
+scan();map_();time();setInterval(()=>{map_();time()},1000);setInterval(scan,8000);
+const PAD=.5;(function slide(){requestAnimationFrame(slide);if(inside>=0)return;const p=me.position;for(const b of walls){if(p.y>b.max.y)continue;const a=p.x-(b.min.x-PAD),c=b.max.x+PAD-p.x,d=p.z-(b.min.z-PAD),e=b.max.z+PAD-p.z;if(a<=0||c<=0||d<=0||e<=0)continue;const m=Math.min(a,c,d,e);if(m===a)p.x=b.min.x-PAD;else if(m===c)p.x=b.max.x+PAD;else if(m===d)p.z=b.min.z-PAD;else p.z=b.max.z+PAD}})();
+window.__walls=()=>walls;
+})();
+
+/* в дом только по кнопке */
+{const b=document.createElement('button');b.textContent='🚪 Войти в дом';b.style.cssText='position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:335px;border-radius:14px;display:none';document.body.append(b);const f=()=>inside<0&&homeEl.style.display==='none'&&(window.homeDoor||window.door);b.onclick=()=>{const g=f();if(g)g()};(function d(){requestAnimationFrame(d);b.style.display=f()?'block':'none'})()}
+</script>
+<script>
+/* === Широкий обзор, прозрачные дома перед персонажем, улицы шире === */
+(()=>{
+cam.fov=77;cam.updateProjectionMatrix();zoom=Math.max(zoom,13);
+const U_={p:{value:new THREE.Vector2()},r:{value:0},d:{value:0}},done=new WeakSet();
+const patch=()=>scene.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(!m||m.isShaderMaterial||done.has(m))continue;done.add(m);const prev=m.onBeforeCompile,key=prev.toString()+'see';
+m.onBeforeCompile=(s,r)=>{prev.call(m,s,r);s.uniforms.seeP=U_.p;s.uniforms.seeR=U_.r;s.uniforms.seeD=U_.d;
+s.vertexShader='varying float vSeeY;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvSeeY=(modelMatrix*wq).y;');
+s.fragmentShader='uniform vec2 seeP;uniform float seeR,seeD;varying float vSeeY;\n'+s.fragmentShader.replace('void main() {','void main() {\nif(vSeeY>.7&&1./gl_FragCoord.w<seeD-1.4&&distance(gl_FragCoord.xy,seeP)<seeR&&mod(floor(gl_FragCoord.x/2.)+2.*floor(gl_FragCoord.y/2.),4.)>.5)discard;')};
+m.customProgramCacheKey=()=>key;m.needsUpdate=true}});
+patch();setInterval(patch,4000);
+/* дороги чуть шире */
+scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.material.color||o.material.color.getHexString()!=='2e3038')return;const b=new THREE.Box3().setFromObject(o),w=b.max.x-b.min.x,d=b.max.z-b.min.z;if(Math.min(w,d)>12)return;if(w<d)o.scale.x*=1.3;else o.scale.z*=1.3;o.position.y+=.012});
+const v=new THREE.Vector3(),size=new THREE.Vector2(),draw=ren.render.bind(ren);
+ren.render=(s,c)=>{if(s===scene){ren.getDrawingBufferSize(size);v.copy(me.position);v.y+=1.6;c.updateMatrixWorld();U_.d.value=-v.clone().applyMatrix4(c.matrixWorldInverse).z;v.project(c);U_.p.value.set((v.x+1)/2*size.x,(v.y+1)/2*size.y);U_.r.value=inside<0?size.x*.3:0}draw(s,c)};
+window.__see=U_;
+})();
+</script>
 <script>
 /* === Исправления: трава в домах, кнопки под окнами, мелодии у рояля === */
 (()=>{
 /* убрать траву и цветы внутри домов */
 const M=new THREE.Matrix4(),v=new THREE.Vector3();
-scene.traverse(o=>{if(!o.isInstancedMesh)return;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);v.setFromMatrixPosition(M);if(v.y<2.5&&rooms.some(r=>Math.abs(v.x-r.x)<r.W/2+.6&&Math.abs(v.z-r.z)<r.D/2+.6)){M.makeScale(0,0,0);o.setMatrixAt(i,M)}}o.instanceMatrix.needsUpdate=true});
+scene.traverse(o=>{if(!o.isInstancedMesh)return;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);v.setFromMatrixPosition(M);if(v.y<2.5&&(v.x>192&&v.x<210&&Math.abs(v.z)<9)||v.y<2.5&&rooms.some(r=>Math.abs(v.x-r.x)<r.W/2+.6&&Math.abs(v.z-r.z)<r.D/2+.6)){M.makeScale(0,0,0);o.setMatrixAt(i,M)}}o.instanceMatrix.needsUpdate=true});
 /* пока открыто окно, плавающие кнопки не мешают */
 const st=document.createElement('style');st.textContent='body.winopen>button[style*="fixed"]{visibility:hidden}';document.head.append(st);
 const win=document.getElementById('win'),sync=()=>document.body.classList.toggle('winopen',win.style.display==='block');new MutationObserver(sync).observe(win,{attributes:true});sync();
