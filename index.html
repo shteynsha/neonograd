@@ -180,7 +180,7 @@ const glow=(x,y,z,k)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:g
 glow(0,5.2,0,5.5);glow(0,1,0,9);
 const fg=new THREE.Group();scene.children.slice(g0).forEach(o=>fg.add(o));fg.scale.set(.8,1,.8);scene.add(fg);petals.scale.set(.8,1,.8);
 // коробки возле домов
-const boxes=lots.map((l,i)=>{const b=box(1.3,1.1,1.3,0xffc83f,l.x-4,.8,l.z+6.3,scene,0x553300);box(1.4,.2,.3,0xff3fb4,l.x-4,1.4,l.z+6.3);box(.3,.2,1.4,0xff3fb4,l.x-4,1.4,l.z+6.3);b.lot=i;return b});
+const boxes=lots.map((l,i)=>{const x=l.x-4,z=l.z+6.3;cyl(.07,.09,.9,0x3a3a46,x,.45,z);const b=box(.8,.55,.55,0x2a5fc0,x,1.15,z,scene,0x0a1840);const r=cyl(.275,.275,.8,0x2a5fc0,x,1.43,z);r.rotation.z=Math.PI/2;box(.44,.06,.04,0xffffff,x,1.25,z+.29);box(.05,.45,.05,0xe8382a,x+.44,1.45,z);box(.05,.16,.22,0xe8382a,x+.44,1.62,z+.1);b.lot=i;return b});
 // люди и машины
 function person(shirt,hair,pants,fem=Math.random()<.5,coat=false){const g=new THREE.Group();scene.add(g);g.scale.set(.78,.78,.78);const skin=0xf0c4a0,top=coat?0x7a5a48:shirt;
  cyl(fem?.27:.36,fem?.2:.26,.85,top,0,1.62,0,g);cyl(fem?.22:.26,fem?.34:.25,.3,fem?shirt:pants,0,1.1,0,g);if(coat){cyl(.29,.33,.5,top,0,1.15,0,g);cyl(.14,.16,.14,0xc04848,0,2.07,0,g)}
@@ -1126,7 +1126,7 @@ const scan=()=>{scene.updateMatrixWorld(true);walls=[];scene.traverse(o=>{if(!o.
 /* мелкие столбики у стен больше не мешают идти */
 for(let i=posts.length;i--;){const[x,z,q]=posts[i];if(q<=.35&&walls.some(b=>x>b.min.x-1.5&&x<b.max.x+1.5&&z>b.min.z-1.5&&z<b.max.z+1.5))posts.splice(i,1)}};
 const map_=()=>{for(const i in U.own||{}){const n='Мой дом: '+lots[i].n;if(!POI.some(p=>p[1]===n))POI.push(['🏡',n,lots[i].x,lots[i].z])}};
-const time=()=>{const s=(isNight()?'🌙 ':'☀️ ')+gameNow().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});if(clock.textContent!==s)clock.textContent=s;clock.style.display=homeEl.style.display==='none'&&document.getElementById('win').style.display!=='block'?'block':'none'};
+const time=()=>{const s=(isNight()?'🌙 ':'☀️ ')+['вс','пн','вт','ср','чт','пт','сб'][gameNow().getDay()]+' '+gameNow().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});if(clock.textContent!==s)clock.textContent=s;clock.style.display=homeEl.style.display==='none'&&document.getElementById('win').style.display!=='block'?'block':'none'};
 scan();map_();time();setInterval(()=>{map_();time()},1000);setInterval(scan,8000);
 const PAD=.5;(function slide(){requestAnimationFrame(slide);if(inside>=0)return;const p=me.position;for(const b of walls){if(p.y>b.max.y)continue;const a=p.x-(b.min.x-PAD),c=b.max.x+PAD-p.x,d=p.z-(b.min.z-PAD),e=b.max.z+PAD-p.z;if(a<=0||c<=0||d<=0||e<=0)continue;const m=Math.min(a,c,d,e);if(m===a)p.x=b.min.x-PAD;else if(m===c)p.x=b.max.x+PAD;else if(m===d)p.z=b.min.z-PAD;else p.z=b.max.z+PAD}})();
 window.__walls=()=>walls;
@@ -1151,6 +1151,28 @@ scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh
 const v=new THREE.Vector3(),size=new THREE.Vector2(),draw=ren.render.bind(ren);
 ren.render=(s,c)=>{if(s===scene){ren.getDrawingBufferSize(size);v.copy(me.position);v.y+=1.6;c.updateMatrixWorld();U_.d.value=-v.clone().applyMatrix4(c.matrixWorldInverse).z;v.project(c);U_.p.value.set((v.x+1)/2*size.x,(v.y+1)/2*size.y);U_.r.value=inside<0?size.x*.3:0}draw(s,c)};
 window.__see=U_;
+})();
+</script>
+<script>
+/* === Почтальон: вторник и четверг === */
+(()=>{
+const g=person(0x2456b0,0x4a2a18,0x1c2a4a,false,false);const H=g.limbs?g.limbs[0].position.y:1;
+cyl(.3,.33,.2,0x1c3a80,0,2.62,0,g);box(.45,.06,.3,0x1c3a80,0,2.53,.28,g);box(.28,.55,.6,0x8a5a30,.6,1.15,0,g);box(.06,.4,.3,0xffffff,.76,1.2,0,g);
+const day=()=>{const d=gameNow(),w=d.getDay(),h=d.getHours();return(w===2||w===4)&&h>=9&&h<18};
+const stops=boxes.map(b=>({x:b.position.x,z:b.position.z+.9}));
+let i=Math.floor(Date.now()/15000)%stops.length,wait=0,last=0,ph=0;g.position.set(stops[i].x,0,stops[i].z);
+const btn=document.createElement('button');btn.style.cssText='position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:390px;border-radius:14px;display:none';document.body.append(btn);
+const TEXT=['«С Новым годом! Пусть в твоём доме всегда будет тепло» — Аня','«Сыграешь нам на рояле у лестницы?» — Марк','«Испекла пирог, заходи на чай!» — Соня','«Рыба сегодня клюёт, бери удочку» — Даня','«Не забывай отдыхать и вкусно есть» — Лиза'];
+const mine=()=>Object.keys(U.own||{}).map(k=>boxes[k]).find(b=>b&&Math.hypot(b.position.x-me.position.x,b.position.z-me.position.z)<2.5);
+const unread=()=>U.mail!==gameNow().toDateString();
+const read=()=>{const t=TEXT[Math.random()*TEXT.length|0];U.mail=gameNow().toDateString();store();show(`<h3>✉️ Тебе письмо</h3><p>${t}</p>`,[close])};
+btn.onclick=()=>{if(unread())read();else show('<h3>📮 Почтальон</h3><p>Сегодня писем для тебя больше нет. Загляну во вторник или четверг!</p>',[close])};
+(function go(t){requestAnimationFrame(go);const dt=Math.max(0,Math.min(.05,(t-last)/1000||0));last=t;const on=day();g.visible=on&&inside<0;const p=me.position;
+if(on){if(wait>0){wait-=dt;swing(g,0)}else{const s=stops[(i+1)%stops.length],dx=s.x-g.position.x,dz=s.z-g.position.z,ax=Math.abs(dx)>.15,d=ax?dx:dz;
+if(!ax&&Math.abs(dz)<=.15){i=(i+1)%stops.length;wait=3}else{const step=Math.sign(d)*Math.min(Math.abs(d),dt*2.6);if(ax)g.position.x+=step;else g.position.z+=step;g.rotation.y=ax?Math.sign(d)*Math.PI/2:(d>0?0:Math.PI);ph+=dt*8;swing(g,ph)}}}
+const near=g.visible&&Math.hypot(g.position.x-p.x,g.position.z-p.z)<2.8,box_=inside<0&&on&&unread()&&mine();
+btn.style.display=(near||box_)&&homeEl.style.display==='none'?'block':'none';const s=box_&&!near?'📬 Открыть ящик':'📮 Почтальон';if(btn.textContent!==s)btn.textContent=s})(0);
+window.__post=g;
 })();
 </script>
 <script>
