@@ -73,7 +73,7 @@ for(let k=-2.5;k<=2.5;k++)for(let d=-54;d<=54;d+=5){box(.2,.02,2,0xffe27a,k*STEP
 const f0=scene.children.length;cyl(4.4,4.6,.8,0xd8d0c4,0,.4,0);cyl(4,4,.12,0x58bfe8,0,.86,0,scene,0x0a3a55);for(let a=0;a<6.28;a+=.262)ball(.24,0xece6da,Math.cos(a)*4.3,.95,Math.sin(a)*4.3);
 cyl(.55,.85,1.8,0xcfc6b8,0,1.7,0);cyl(2.3,1,.45,0xe4ddd0,0,2.6,0);cyl(2.1,2.1,.1,0x58bfe8,0,2.85,0,scene,0x0a3a55);cyl(.3,.45,1.1,0xcfc6b8,0,3.3,0);cyl(1.15,.45,.35,0xe4ddd0,0,3.95,0);cyl(1,1,.08,0x58bfe8,0,4.14,0,scene,0x0a3a55);cyl(.14,.24,.7,0xd8b45a,0,4.5,0);ball(.28,0xe8c86a,0,4.95,0,scene,0x554410);scene.children.slice(f0).forEach(o=>o.visible=false);
 const drops=[...Array(260)].map((_,i)=>ball(i<60?.09:.11,0xbfeaff,0,3,0,scene,0x3a8aaa));
-for(const[x,z]of[[-6.5,5],[6.5,-5]])tree(x,z);[-4,4].forEach(z=>{box(2.6,.25,.8,0x9a5a30,6,.7,z);box(2.6,.8,.15,0x9a5a30,6,1.2,z+.35);posts.push([6,z,1])});
+for(const[x,z]of[[-6.5,5],[6.5,-5]])tree(x,z);[-4,4].forEach(z=>{const g=new THREE.Group();g.position.set(6,0,z);g.rotation.y=Math.atan2(6,z);scene.add(g);box(2.6,.25,.8,0x9a5a30,0,.7,0,g);box(2.6,.8,.15,0x9a5a30,0,1.2,.35,g);for(const e of[-1.1,1.1])box(.15,.6,.6,0x333340,e,.3,0,g);posts.push([6,z,1])});
 const FL=[0xd9546e,0xf0c040,0xf4f0e8,0x9a6ad0,0xe8804a];
 function flowers(x,z,n,y){return;for(let k=0;k<n;k++){const a=Math.random()*6.28,q=Math.random()*.6;ball(.13,FL[R(5)],x+Math.cos(a)*q,y+Math.random()*.15,z+Math.sin(a)*q)}}
 for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const x=i*STEP,z=j*STEP;}
@@ -1219,6 +1219,77 @@ if(!go)armed=true;else if(armed&&t>wait&&document.getElementById('win').style.di
 const near=(x,z,r)=>Math.hypot(p.x-x,p.z-z)<r;
 cur_=inHX?(near(HX+4.6,HZ-3.5,3)?'bed':near(HX+1,HZ-5.2,2)?'closet':near(HX-3.5,HZ-4.6,2.6)?'sofa':p.x<HX-4.6&&Math.abs(p.z-HZ)<3.5?'tv':null):flat?(near(196,-4.8,2.6)?'sofa':near(204.5,-5,2.4)?'shelf':null):null;
 btn.style.display=cur_?'block':'none';if(cur_&&btn.textContent!==THINGS[cur_][0])btn.textContent=THINGS[cur_][0]})(0);
+})();
+</script>
+<script>
+/* здоровье и сытость: слева вверху, под меню и часами */
+hud.style.cssText+=';position:fixed;left:12px;top:186px;right:auto;bottom:auto;transform:none;margin:0;width:150px;z-index:2;font-size:12px';
+</script>
+<script>
+/* === Круглая мини-карта в правом верхнем углу === */
+(()=>{
+const S=86,b=document.createElement('button'),cv=document.createElement('canvas'),q=cv.getContext('2d');
+cv.width=cv.height=S*2;cv.style.cssText='width:100%;height:100%;display:block;border-radius:50%';
+b.style.cssText=`position:fixed;right:8px;top:calc(8px + env(safe-area-inset-top,0px));width:${S}px;height:${S}px;padding:0;margin:0;border-radius:50%;border:3px solid #fff;overflow:hidden;z-index:4;background:#cfe8c8;box-sizing:border-box`;b.append(cv);document.body.append(b);
+document.getElementById('top').style.right=(S+14)+'px';
+b.onclick=()=>{audio();map()};
+const draw=()=>{const on=homeEl.style.display==='none';b.style.display=on?'block':'none';if(!on)return;
+const p=inside>=0?(inside===200?HOME:lots[inside]):me.position,k=1.5,X=x=>S+(x-p.x)*k,Z=z=>S+(z-p.z)*k;
+q.fillStyle='#cfe8c8';q.fillRect(0,0,S*2,S*2);
+q.strokeStyle='#fff';q.lineWidth=5;for(const v of[-33,-11,11,33]){q.beginPath();q.moveTo(X(v),Z(-55));q.lineTo(X(v),Z(55));q.moveTo(X(-55),Z(v));q.lineTo(X(55),Z(v));q.stroke()}
+q.fillStyle='#2a86c0';if(X(-240)>0)q.fillRect(0,0,X(-240),S*2);q.strokeStyle='#4aa8e8';q.lineWidth=11*k;q.beginPath();for(let z=p.z-70;z<=p.z+70;z+=4)q.lineTo(X(rx(z)),Z(z));q.stroke();
+for(const[i,,x,z]of POI){if(Math.abs(x-p.x)>65||Math.abs(z-p.z)>65)continue;if(i==='🏡'){q.fillStyle='#2f7bff';q.beginPath();q.arc(X(x),Z(z),6,0,7);q.fill()}else{q.font='18px sans-serif';q.textAlign='center';q.fillText(i,X(x),Z(z)+6)}}
+q.fillStyle='#ff2d6f';q.strokeStyle='#fff';q.lineWidth=3;q.beginPath();q.arc(S,S,8,0,7);q.fill();q.stroke()};
+draw();setInterval(draw,300);window.__mini=draw;
+})();
+</script>
+<script>
+/* === 3D-вид сверху: меняется только камера === */
+(()=>{
+let on=LS('neonview')!=='0';
+const b=document.createElement('button');b.style.cssText='position:fixed;left:12px;top:236px;z-index:4;border-radius:14px;padding:6px 12px';document.body.append(b);
+const label_=()=>b.textContent=on?'🎥 Обычный вид':'🗺️ 3D-вид';label_();b.onclick=()=>{on=!on;lsSet('neonview',on?'1':'0');label_()};
+const draw=ren.render.bind(ren),pos=new THREE.Vector3(),q=new THREE.Quaternion();
+ren.render=(s,c)=>{if(!on||s!==scene||paused||homeEl.style.display!=='none')return draw(s,c);
+pos.copy(c.position);q.copy(c.quaternion);const p=me.position,a=Math.atan2(pos.x-p.x,pos.z-p.z),d=inside>=0?11:17,h=inside>=0?13:19;
+c.position.set(p.x+Math.sin(a)*d,p.y+h,p.z+Math.cos(a)*d);c.lookAt(p.x,p.y+1,p.z);const far=scene.fog.far;scene.fog.far=Math.max(far,140);draw(s,c);scene.fog.far=far;c.position.copy(pos);c.quaternion.copy(q)};
+(function tick(){requestAnimationFrame(tick);b.style.display=homeEl.style.display==='none'&&document.getElementById('win').style.display!=='block'?'block':'none'})();
+})();
+</script>
+<script>
+/* === Дома не на дороге, просторнее улицы, море и порт === */
+(()=>{
+scene.updateMatrixWorld(true);
+/* дома, заехавшие на путь машин, отодвигаются со всем декором */
+const R=[12.3,34.3],W=2,V=new THREE.Vector3(),M=new THREE.Matrix4();let moved=0;
+const shiftFor=b=>{let dx=0,dz=0;for(const r of R)for(const s of[-r,r]){if(b.min.x<s+W&&b.max.x>s-W&&b.min.z<r&&b.max.z>-r)dx=(b.min.x+b.max.x)/2>s?s+W-b.min.x:s-W-b.max.x;if(b.min.z<s+W&&b.max.z>s-W&&b.min.x<r&&b.max.x>-r)dz=(b.min.z+b.max.z)/2>s?s+W-b.min.z:s-W-b.max.z}return[dx,dz]};
+for(const b of __walls()){const[dx,dz]=shiftFor(b);if(!dx&&!dz)continue;moved++;const f=b.clone().expandByScalar(1.3),inF=(x,z)=>x>f.min.x&&x<f.max.x&&z>f.min.z&&z<f.max.z;
+for(const o of scene.children){if(o===me)continue;if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);V.setFromMatrixPosition(M);if(inF(V.x,V.z)){M.elements[12]+=dx;M.elements[14]+=dz;o.setMatrixAt(i,M)}}o.instanceMatrix.needsUpdate=true}else if(o.isMesh||o.isGroup){const q=new THREE.Box3().setFromObject(o);q.getCenter(V);if(q.max.x-q.min.x<14&&q.max.z-q.min.z<14&&q.max.y>.4&&inF(V.x,V.z)){o.position.x+=dx;o.position.z+=dz}}}
+for(const p of posts)if(inF(p[0],p[1])){p[0]+=dx;p[1]+=dz}
+for(const l of lots)if(inF(l.x,l.z)){l.x+=dx;l.z+=dz}}
+/* люди и машины чуть меньше: улицы и дома ощущаются просторнее */
+const people_=()=>[me,...__love.who.map(c=>c.g),__post];
+setInterval(()=>{for(const g of people_())if(g.scale.x>.7)g.scale.multiplyScalar(.8)},300);
+for(const c of cars)c.g.scale.multiplyScalar(.8);
+/* море на западе */
+const SX=-240;
+scene.traverse(o=>{if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);V.setFromMatrixPosition(M);if(V.x<SX+8){M.makeScale(0,0,0);o.setMatrixAt(i,M)}}o.instanceMatrix.needsUpdate=true}else if(o.isMesh){const q=new THREE.Box3().setFromObject(o);if(q.max.x<SX+8&&q.max.x-q.min.x<60)o.visible=false}});
+const wg=new THREE.PlaneGeometry(320,800,64,160);wg.rotateX(-Math.PI/2);const sea=new THREE.Mesh(wg,new THREE.MeshPhongMaterial({color:0x1c6f9e,shininess:90,emissive:0x06283c}));sea.position.set(SX-160,.25,0);scene.add(sea);
+box(14,.3,800,0xe8d29a,SX+7,.1,0);
+const piers=[-40,0,40];for(const z of piers){box(44,.5,5,0x8a6038,SX-20,.35,z);for(let x=SX-40;x<SX;x+=8)for(const e of[-2.3,2.3])cyl(.3,.3,1.6,0x4a3424,x,.4,z+e)}
+const ships=[-20,20].map((z,i)=>{const g=new THREE.Group();g.position.set(SX-30,.6,z);scene.add(g);box(18,2.2,6,i?0x8f2630:0x1d2a4a,0,.6,0,g);box(18.2,.3,6.2,0xf3efe6,0,1.8,0,g);box(4,2.6,4,0xf3efe6,5,3.2,0,g);cyl(.6,.7,2,0xc8303a,5,5.4,0,g);return g});
+for(let i=0;i<14;i++)box(5,2.2,2.4,[0xc8303a,0x2a6fc0,0xe0a020,0x2f8a55][i%4],SX+9+(i%2)*.4,1.35+(i>9?2.2:0),-70+(i%10)*3);
+for(const z of[60,75]){box(9,5,11,0xd9c3a0,SX+8,2.5,z);box(9.6,.5,11.6,0x8f2630,SX+8,5.2,z)}
+for(const z of[-30,30]){box(.8,12,.8,0xe0a020,SX+3,6,z);box(13,.6,.6,0xe0a020,SX-2,11.8,z);box(.08,5,.08,0x222222,SX-7,9.2,z)}
+for(let i=0;i<5;i++)cyl(1.5-i*.18,1.68-i*.18,2.4,i%2?0xc8303a:0xf3efe6,SX-40,1.5+i*2.4,-70);ball(1,0xfff0a0,SX-40,14,-70,scene,0xffcc44);
+POI.push(['⚓','Порт',SX+6,0]);
+const prev=window.hillAt;window.hillAt=p=>p.x<SX&&p.x>SX-42&&piers.some(z=>Math.abs(p.z-z)<2.5)?.6:prev?prev(p):null;
+const base=wg.attributes.position.array.slice();let last=0;
+(function live(t){requestAnimationFrame(live);const p=me.position;
+if(inside<0&&p.x<SX){const pier=piers.find(z=>Math.abs(p.z-z)<2.6);if(pier===undefined||(p.y<.3&&p.x<SX-1))p.x=SX;else{p.x=Math.max(SX-41,p.x);p.z=Math.max(pier-2.2,Math.min(pier+2.2,p.z))}}
+if(p.x<-120&&t-last>50){last=t;const a=wg.attributes.position.array;for(let i=0;i<a.length;i+=3)a[i+1]=Math.sin(base[i]*.25+t/700)*.18+Math.sin(base[i+2]*.18+t/900)*.14;wg.attributes.position.needsUpdate=true}
+ships.forEach((g,i)=>{g.position.y=.6+Math.sin(t/800+i*2)*.15})})(0);
+window.__sea={moved,left:()=>__walls().filter(b=>{const[x,z]=shiftFor(b);return x||z}).length,SX};
 })();
 </script>
 <script>
